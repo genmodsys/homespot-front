@@ -1,0 +1,25 @@
+<div class="playbar">
+  <img class="cover" (click)="selectAlbum()" [src]="current.image" />
+  <div class="info">
+    <div class="track">{{ current.track }}</div>
+    <div class="meta">
+      {{ current.artist }} – {{ current.album }}
+    </div>
+
+    <input type="range" [value]="current.progressMs" [max]="current.durationMs" 
+      (input)="onRangeInput($any($event))" enabled />
+
+    <div class="time">
+      <span>{{ current.progressMs |time }}</span>
+      <span>{{ current.durationMs |time }}</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="controls">
+  <button class="bi bi-skip-backward-circle fs-2" (click)="previous()"></button>
+  <button class="bi bi-play-circle fs-1 " (click)="play()"></button>
+  <button class="bi bi-pause-circle fs-1" (click)="pause()"></button>
+  <button class="bi bi-skip-forward-circle fs-2" (click)="next()"></button>
+</div>

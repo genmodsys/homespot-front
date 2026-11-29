@@ -1,0 +1,53 @@
+/* You can add global styles to this file, and also import other style files */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+#alphabet {
+  position: sticky;
+  top: 46px;
+  z-index: 999;
+  background: white; /* otherwise background visible */
+  padding: 10px 0;
+}
+
+.album-cover {
+  position: relative;
+}
+
+.album-cover img {
+  width: 100%;
+  display: block;
+}
+
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  pointer-events: none;
+}
+
+.card-header {
+  white-space: nowrap;
+  overflow: hidden;
+  /* does not get applied with flexbox: text-overflow: ellipsis; */
+  /* text-overflow: ellipsis; */
+  cursor: pointer;
+}
+
+#settingsPanel {
+  width: 760px;
+  /* max-width: 90vw;  */
+}

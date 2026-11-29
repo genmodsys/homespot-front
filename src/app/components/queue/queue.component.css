@@ -1,0 +1,88 @@
+.queue-container {
+  padding: 1rem;
+}
+
+.queue-header {
+  position: sticky;
+  top: 0;
+  background: var(--bs-body-bg);
+  z-index: 10;
+  padding-bottom: 0.5rem;
+}
+
+.queue-track {
+  display: flex;
+  align-items: center;
+  min-height: 55px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.queue-track:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.play-button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.play-button:hover {
+  background: rgba(128, 128, 128, 0.25);
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-meta {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duration {
+  margin-left: 1rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+}
+
+
+.track.current-track {
+  background-color: #dee5ecb9;
+  color: #806a6a;
+  font-weight: bold;
+}
+.album-container {
+  position: sticky;
+  top: 130px;
+  /* container should be scrollable, but not the whole page */
+  height: calc(100vh - 130px);
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+
+.card-dark {
+  /* background-color: #0f0f0f; */
+  /* color: #faf4f4; */
+  font-weight: bold;
+  padding: 8px;
+    border-radius: 4px;
+
+  border-bottom: 1px solid #c9bfbf;
+}

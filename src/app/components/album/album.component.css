@@ -1,0 +1,32 @@
+
+.album-container {
+  position: sticky;
+  top: 130px;
+  /* container should be scrollable, but not the whole page */
+  height: calc(100vh - 100px);
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.external-album {
+  color: #717077;
+  background-color: rgba(212, 202, 204, 0.37);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.track.current-track {
+  background-color: #dee5ecb9;
+  color: #806a6a;
+  font-weight: bold;
+}
+
+.card-dark {
+  /* background-color: #0f0f0f; */
+  /* color: #faf4f4; */
+  font-weight: bold;
+  padding: 8px;
+    border-radius: 4px;
+
+  border-bottom: 1px solid #c9bfbf;
+}
