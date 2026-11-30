@@ -102,7 +102,7 @@ Since HomeSpot uses two technologies, I created builds for each, if one doesn’
   
 ## Configure Spotify access
 
-You need a Spotify Developer account on developer.spotify.com and create an app to get your Client ID and Client Secret. Also set the redirect URI on that page: 
+You need a Spotify Developer account on developer.spotify.com and create an app to get your Client ID and Client Secret. Also set the redirect URI on that page to: 
 
 `http://127.0.0.1:8080/login/oauth2/code/spotify`
 
@@ -123,6 +123,7 @@ Configuration parameters are in `config.properties`
 | `STARTUP_URL` | Go to Spotify Login or start without authentication |
 
 **Note:** Importing a large number of albums with their tracks at once may result in Spotify rate limiting ("Too Many Requests") and block the account temporarily.
+The WEB-API access - you still will be able to listen music.
 
 Default values are safe enough for a try-out.
 
