@@ -18,7 +18,7 @@ Searching is beside artist or album also the album copyright, allowing to search
 
 The glasses icon does a search on music-map.de to find similar artists and filters your own collection by albums found there.
 
-Selecting the image in the playbar shows the current playing album in the tracklisting. If it is not in the database a small download button shows up for importing it.
+Selecting the image in the playbar shows the current playing album in the tracklisting. If it is not in the database (maybe you started it already with your phone) a small download button shows up for importing it.
 
 The clipboard icon in the tracklisting copies the album URI to clipboard. If you want a specific album for the alarm clock, paste it there.
 
