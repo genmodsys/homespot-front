@@ -19,9 +19,9 @@
     aria-labelledby="settingsPanelLabel">
 
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title" id="settingsPanelLabel">
-        <!-- Settings -->
-      </h5>
+      <h3 class="offcanvas-title" id="settingsPanelLabel">
+        Settings
+      </h3>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Schließen">
       </button>
     </div>
@@ -88,7 +88,7 @@
             <div class="card h-100 album-card" [id]="'artist-' + getArtistLetter(album.artist)"
               (click)="selectAlbum(album);" style="cursor: pointer;">
               <div (click)="play(album)" class="album-cover">
-                <img [src]="[baseUrl] + '/albums/' + album.id + '/cover'" loading="lazy" [alt]="album.album">
+                <img [src]="[baseUrl] + '/albums/' + album.id + '/cover'" loading="eager" [alt]="album.album">
                 <div class="play-overlay">
                   <i class="bi bi-play-circle-fill"></i>
                 </div>

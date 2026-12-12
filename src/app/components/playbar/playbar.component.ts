@@ -53,8 +53,7 @@ export class PlaybarComponent implements OnInit, OnDestroy {
         takeUntil(this.destroy$),
         switchMap(() =>
           this.http.get<CurrentPlaying>(
-            `${AuthService.baseUrl}/sp/status`,
-            { withCredentials: true }
+            `${AuthService.baseUrl}/sp/status`
           ).pipe(
             catchError(err => {
               console.error(err);

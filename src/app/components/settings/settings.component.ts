@@ -8,6 +8,7 @@ import { PlaybackScheduleService } from '../../services/playback-schedule.servic
 import { AlbumService } from '../../services/album.service';
 import { DeviceService, SpotifyDevice } from '../../services/device-service';
 import { AuthService } from '../../services/auth.service';
+import { SleepSchedule, SleepService } from '../../services/sleep-service';
 
 @Component({
   selector: 'app-settings',
@@ -28,6 +29,12 @@ export class SettingsComponent implements OnInit {
 
   devices: SpotifyDevice[] = [];
   selectedDeviceId = '';
+  sleepSchedule: SleepSchedule | null = null;
+  sleepOptions: { value: string, label: string }[] = [];
+  selectedSleepTime = '';
+
+  private readonly sleepDurations = [5, 10, 15, 30, 45, 60];
+
 
 
   private readonly dayOrder = [
@@ -49,7 +56,8 @@ export class SettingsComponent implements OnInit {
     private http: HttpClient,
     private playbackScheduleService: PlaybackScheduleService,
     private albumService: AlbumService,
-    private deviceService: DeviceService
+    private deviceService: DeviceService,
+    private sleepService: SleepService
 
   ) { }
 
@@ -57,6 +65,8 @@ export class SettingsComponent implements OnInit {
     this.loading = true;
 
     this.loadDevices();
+    this.createSleepOptions();
+    this.loadSleepSchedule();
 
     this.playbackScheduleService.load().subscribe({
       next: schedules => {
@@ -72,6 +82,69 @@ export class SettingsComponent implements OnInit {
       }
     });
   }
+
+  private loadSleepSchedule(): void {
+    this.sleepService.getSleepSchedule().subscribe(schedule => {
+      if (schedule.active && schedule.sleepTime) {
+        this.selectedSleepTime = schedule.sleepTime;
+
+        // Vorhandene Endzeit ergänzen, falls sie nicht mehr
+        // zu den aktuell berechneten Optionen gehört.
+        if (!this.sleepOptions.some(o => o.value === schedule.sleepTime)) {
+          const date = new Date(schedule.sleepTime);
+
+          this.sleepOptions.push({
+            value: schedule.sleepTime,
+            label: this.formatTime(date)
+          });
+        }
+      }
+    });
+  }
+
+  onSleepTimeChange(value: string): void {
+    const schedule: SleepSchedule = {
+      id: 1,
+      sleepTime: value || null,
+      lastRunTime: null,
+      active: !!value
+    };
+
+    this.sleepService.saveSleepSchedule(schedule).subscribe({
+      next: () => console.log('Sleep schedule saved'),
+      error: err => console.error('Error saving sleep schedule', err)
+    });
+  }
+
+  private createSleepOptions(): void {
+    const now = new Date();
+
+    this.sleepOptions = this.sleepDurations.map(minutes => {
+      const endTime = new Date(now.getTime() + minutes * 60000);
+
+      return {
+        value: this.toLocalDateTime(endTime),
+        label: `${minutes} min` + ` (${this.formatTime(endTime)})`
+      };
+    });
+  }
+
+  private toLocalDateTime(date: Date): string {
+    const pad = (n: number) => n.toString().padStart(2, '0');
+
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+      `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  }
+
+  private formatTime(date: Date): string {
+    return date.toLocaleTimeString('de-AT', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+  }
+
+
 
   loadDevices(): void {
     this.deviceService.getDevices().subscribe(devices => {

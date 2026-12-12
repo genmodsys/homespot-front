@@ -7,7 +7,7 @@ export interface SpotifyDevice {
   id: string;
   name: string;
   type: string;
-  is_restricted: boolean;
+  isRestricted: boolean;
 }
 
 export interface SelectedSpotifyDevice {
@@ -44,8 +44,7 @@ export class DeviceService {
       {
         deviceId: device.id,
         deviceName: device.name
-      },
-      { withCredentials: true }
+      }
     );
   }
 }
