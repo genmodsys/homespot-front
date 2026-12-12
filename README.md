@@ -22,6 +22,8 @@ Selecting the image in the playbar shows the current playing album in the trackl
 
 The clipboard icon in the tracklisting copies the album URI to clipboard. If you want a specific album for the alarm clock, paste it there.
 
+A sleep timer with predefined values may be set.
+
 Albums can be rated by number. 
 
 
